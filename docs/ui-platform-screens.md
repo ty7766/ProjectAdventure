@@ -39,9 +39,9 @@ UI_ConsentModal (RectTransform 전체 늘림, CanvasGroup)
 ├─ Backdrop (Image 검정 0.6, 전체)
 └─ Card (패널 배경, 가운데, 폭 1080, VerticalLayoutGroup 패딩 56/56/48/48 간격 24, ContentSizeFitter 세로 Preferred)
    ├─ Title (TMP 46 흰색, 가운데)              "시작하기 전에"
-   ├─ Intro (TMP 28, Wrap)                      "클라우드 저장, 고객 문의, 광고 제공을 위해 아래 정보를 처리합니다."
+   ├─ Intro (TMP 28, Wrap)                      "클라우드 저장과 고객 문의를 위해 아래 정보를 처리합니다."
    ├─ Items (VerticalLayoutGroup 간격 12)
-   │  └─ Item ×3 (행 배경, 높이 ≥72, HorizontalLayoutGroup 패딩 24, 간격 24)
+   │  └─ Item ×2 (행 배경, 높이 ≥72, HorizontalLayoutGroup 패딩 24, 간격 24)
    │     ├─ Label (TMP 28, 폭 200 고정, 한 줄)
    │     └─ Desc (TMP 26, Wrap, 유연 폭)
    ├─ Note (TMP 24, Wrap, 밝은 회색 #D6DBE6)
@@ -55,9 +55,8 @@ UI_ConsentModal (RectTransform 전체 늘림, CanvasGroup)
 |---|---|
 | 게임 기록 | 게스트 계정 번호, 구글 계정 연동 정보, 스테이지 기록 |
 | 기기 정보 | 앱 버전, 기기 모델, 운영체제, 게임 실행 성능 |
-| 광고 | 광고 식별자(광고 표시와 효과 측정) |
 
-광고 항목과 Intro의 "광고 제공"은 `LandLinkerServices.AdsAvailable`(Android만 참)일 때만 보인다. View 참조 `_adItem`(세 번째 Item), `_intro`, 문구 `_introWithAds` / `_introWithoutAds`("클라우드 저장과 고객 문의를 위해 아래 정보를 처리합니다."). `Show(onAccept, onDecline, showAdDisclosure, consentRequired)`.
+광고는 동의 항목이 아니라 안내로만 알린다(개인정보처리방침 8항: AdMob 자동 수집, 거부는 기기 설정). Note 아래 `AdNotice`(Note와 같은 글자 모양, View 참조 `_adNotice`): "이 게임에는 Google 광고가 표시됩니다. 맞춤형 광고는 기기 설정에서 끌 수 있습니다." `LandLinkerServices.AdsAvailable`(Android만 참)일 때만 보인다. `Show(onAccept, onDecline, showAdNotice, consentRequired)`.
 
 Note(`_note`)는 `LandLinkerServices.ConsentRequired`(Android만 참)에 따라 바뀐다.
 - 필수(Android): "동의해야 게임을 플레이할 수 있습니다. 계정과 기록은 설정의 계정 탭에서 언제든 삭제할 수 있습니다."

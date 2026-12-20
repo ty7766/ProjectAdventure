@@ -53,7 +53,7 @@ public static class LandLinkerServices
         }
     }
 
-    /// <summary>동의 창에서 광고 고지를 표시할지 여부.</summary>
+    /// <summary>동의 창에서 광고 안내 문구를 표시할지 여부.</summary>
     public static bool AdsAvailable
     {
         get
