@@ -18,6 +18,29 @@ public static class LandLinkerServices
 
     public static bool ConsentPromptPending { get; private set; }
 
+    public static bool BootSettled
+    {
+        get
+        {
+            if (ConsentPromptPending)
+            {
+                return false;
+            }
+#if UNITY_ANDROID || UNITY_STANDALONE
+            return LlPlatform.BootSettled;
+#else
+            return true;
+#endif
+        }
+    }
+
+    public static void SyncPendingProgress()
+    {
+#if UNITY_ANDROID || UNITY_STANDALONE
+        LlCloudSave.SyncPending();
+#endif
+    }
+
     public static bool AccountFeaturesAvailable
     {
         get

@@ -17,8 +17,11 @@ public static class LlPlatform
 
     private static bool s_unlinkedAfterDelete;
     private static bool s_updateAvailableShown;
+    private static bool s_startupGuestDone;
 
     public static bool IsRunning => KoryPlatform.IsInitialized && HasConsent;
+
+    public static bool BootSettled => !IsRunning || (KorySession.StartupDone && s_startupGuestDone);
 
     public static bool HasConsent => PlayerPrefs.GetInt(ConsentPrefKey, 0) == 1;
 
@@ -43,9 +46,12 @@ public static class LlPlatform
     {
         s_unlinkedAfterDelete = false;
         s_updateAvailableShown = false;
+        s_startupGuestDone = false;
         KoryRoutes.Config = KoryRoutes.GamePrefix + GameKey + "/config";
         KoryRoutes.Events = KoryRoutes.GamePrefix + GameKey + "/events";
     }
+
+    internal static void MarkStartupGuestDone() => s_startupGuestDone = true;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Boot()
@@ -70,10 +76,12 @@ public static class LlPlatform
 
     public static void GrantConsentAndBoot()
     {
+        bool wasInitialized = KoryPlatform.IsInitialized;
         PlayerPrefs.SetInt(ConsentPrefKey, 1);
         PlayerPrefs.Save();
         InitializePlatform();
-        if (KoryPlatform.IsInitialized && !KorySession.HasAccount)
+        // 이미 초기화되어 있던 경우(옵트인 등)에만 즉시 게스트 등록을 호출하고, 최초 초기화는 러너에 맡긴다.
+        if (wasInitialized && KoryPlatform.IsInitialized && !KorySession.HasAccount)
         {
             _ = KorySession.StartGuest();
         }
@@ -336,22 +344,34 @@ public sealed class LlPlatformRunner : MonoBehaviour
         s_instance = this;
     }
 
-    private IEnumerator Start()
+    private async void Start()
     {
-        // SDK는 스스로 계정을 만들지 않는다. 구글 복구/기존 계정 접속이 끝난 뒤에도 계정이 없으면 게스트로 시작한다.
-        while (!KorySession.StartupDone)
+        try
         {
-            yield return null;
+            // SDK는 스스로 계정을 만들지 않는다. 구글 복구/기존 계정 접속이 끝난 뒤에도 계정이 없으면 게스트로 시작한다.
+            while (!KorySession.StartupDone)
+            {
+                if (this == null) return;
+                await Awaitable.NextFrameAsync();
+            }
+            if (!KorySession.HasAccount)
+            {
+                await KorySession.StartGuest();
+            }
         }
-        if (!KorySession.HasAccount)
+        catch (Exception e)
         {
-            _ = KorySession.StartGuest();
+            Debug.LogException(e);
+        }
+        finally
+        {
+            LlPlatform.MarkStartupGuestDone();
         }
     }
 
     private void Update()
     {
-        if (s_uiQueue.Count == 0) return;
+        if (s_uiQueue.Count == 0 || BootGate.PromptsBlocked) return;
         if (!GlobalUICanvasView.HasInstance || GlobalUICanvasView.Instance.PopupPresenter == null) return;
         if (GlobalUICanvasView.Instance.IsPopupShown() || SceneTransitionManager.IsBusy) return;
         s_uiQueue.Dequeue()?.Invoke();

@@ -37,7 +37,7 @@ public class UI_PlatformPromptsView : MonoBehaviour
 
     private void Update()
     {
-        if (_consentModal != null && LandLinkerServices.ConsentPromptPending && !_consentModal.IsShown && GlobalUICanvasView.HasInstance && !GlobalUICanvasView.Instance.IsPopupShown() && (GlobalUICanvasView.Instance.SupportModal == null || !GlobalUICanvasView.Instance.SupportModal.IsShown) && !SceneTransitionManager.IsBusy)
+        if (_consentModal != null && LandLinkerServices.ConsentPromptPending && !_consentModal.IsShown && GlobalUICanvasView.HasInstance && !GlobalUICanvasView.Instance.IsPopupShown() && (GlobalUICanvasView.Instance.SupportModal == null || !GlobalUICanvasView.Instance.SupportModal.IsShown) && !SceneTransitionManager.IsBusy && !BootGate.PromptsBlocked)
             _consentModal.Show(LandLinkerServices.GrantConsent, LandLinkerServices.DeclineConsent, LandLinkerServices.AdsAvailable);
     }
 
