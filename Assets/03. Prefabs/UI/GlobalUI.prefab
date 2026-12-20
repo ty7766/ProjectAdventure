@@ -3131,6 +3131,11 @@ MonoBehaviour:
     \uC218 \uC788\uC2B5\uB2C8\uB2E4."
   _update: "\uC5C5\uB370\uC774\uD2B8"
   _later: "\uB098\uC911\uC5D0"
+  _consentRequiredTitle: "\uB3D9\uC758\uAC00 \uD544\uC694\uD569\uB2C8\uB2E4"
+  _consentRequiredBody: "\uAC1C\uC778\uC815\uBCF4 \uCC98\uB9AC\uC5D0 \uB3D9\uC758\uD558\uC9C0
+    \uC54A\uC73C\uBA74 \uAC8C\uC784\uC744 \uD50C\uB808\uC774\uD560 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4."
+  _consentBack: "\uB3CC\uC544\uAC00\uAE30"
+  _quitGame: "\uAC8C\uC784 \uC885\uB8CC"
 --- !u!1 &1888524262309020793
 GameObject:
   m_ObjectHideFlags: 0
@@ -6767,7 +6772,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.585, g: 0.585, b: 0.585, a: 1}
+  m_fontColor: {r: 0.8392157, g: 0.85882354, b: 0.9019608, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -7085,6 +7090,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UI_ConsentModalView
   _intro: {fileID: 6673883691545608875}
+  _note: {fileID: 6464099822143531509}
   _adItem: {fileID: 5830110516432014406}
   _root: {fileID: 2652810557966250741}
   _acceptButton: {fileID: 8903871169891637353}
@@ -7095,6 +7101,13 @@ MonoBehaviour:
     \uCC98\uB9AC\uD569\uB2C8\uB2E4."
   _introWithoutAds: "\uD074\uB77C\uC6B0\uB4DC \uC800\uC7A5\uACFC \uACE0\uAC1D \uBB38\uC758\uB97C
     \uC704\uD574 \uC544\uB798 \uC815\uBCF4\uB97C \uCC98\uB9AC\uD569\uB2C8\uB2E4."
+  _noteRequired: "\uB3D9\uC758\uD574\uC57C \uAC8C\uC784\uC744 \uD50C\uB808\uC774\uD560
+    \uC218 \uC788\uC2B5\uB2C8\uB2E4. \uACC4\uC815\uACFC \uAE30\uB85D\uC740 \uC124\uC815\uC758
+    \uACC4\uC815 \uD0ED\uC5D0\uC11C \uC5B8\uC81C\uB4E0 \uC0AD\uC81C\uD560 \uC218
+    \uC788\uC2B5\uB2C8\uB2E4."
+  _noteOptional: "\uB3D9\uC758\uD558\uC9C0 \uC54A\uC544\uB3C4 \uC624\uD504\uB77C\uC778\uC73C\uB85C
+    \uD50C\uB808\uC774\uD560 \uC218 \uC788\uC2B5\uB2C8\uB2E4. \uC124\uC815\uC758
+    \uACC4\uC815 \uD0ED\uC5D0\uC11C \uC5B8\uC81C\uB4E0 \uBC14\uAFC0 \uC218 \uC788\uC2B5\uB2C8\uB2E4."
 --- !u!1 &5907128195577106136
 GameObject:
   m_ObjectHideFlags: 0

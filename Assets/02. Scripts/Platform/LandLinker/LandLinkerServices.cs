@@ -66,6 +66,19 @@ public static class LandLinkerServices
         }
     }
 
+    /// <summary>개인정보 처리에 동의해야만 게임을 플레이할 수 있는 플랫폼인지 여부. PC판은 동의 없이 오프라인으로 플레이할 수 있다.</summary>
+    public static bool ConsentRequired
+    {
+        get
+        {
+#if UNITY_ANDROID
+            return true;
+#else
+            return false;
+#endif
+        }
+    }
+
     public static bool CanCancelGoogleSignIn
     {
         get

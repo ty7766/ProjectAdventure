@@ -44,7 +44,7 @@ UI_ConsentModal (RectTransform 전체 늘림, CanvasGroup)
    │  └─ Item ×3 (행 배경, 높이 ≥72, HorizontalLayoutGroup 패딩 24, 간격 24)
    │     ├─ Label (TMP 28, 폭 200 고정, 한 줄)
    │     └─ Desc (TMP 26, Wrap, 유연 폭)
-   ├─ Note (TMP 24, Wrap, 연한 회색 — 옵션 화면 보조 글자색)
+   ├─ Note (TMP 24, Wrap, 밝은 회색 #D6DBE6)
    └─ Buttons (HorizontalLayoutGroup 간격 20, 오른쪽 정렬, 높이 88)
       ├─ PolicyButton (텍스트 버튼, 밑줄 없이 보조 버튼)  "개인정보 처리방침"
       ├─ DeclineButton (보조 버튼, 최소 폭 240)          "동의하지 않음"
@@ -57,9 +57,13 @@ UI_ConsentModal (RectTransform 전체 늘림, CanvasGroup)
 | 기기 정보 | 앱 버전, 기기 모델, 운영체제, 게임 실행 성능 |
 | 광고 | 광고 식별자(광고 표시와 효과 측정) |
 
-광고 항목과 Intro의 "광고 제공"은 `LandLinkerServices.AdsAvailable`(Android만 참)일 때만 보인다. View 참조 `_adItem`(세 번째 Item), `_intro`, 문구 `_introWithAds` / `_introWithoutAds`("클라우드 저장과 고객 문의를 위해 아래 정보를 처리합니다."). `Show(onAccept, onDecline, showAdDisclosure)`.
+광고 항목과 Intro의 "광고 제공"은 `LandLinkerServices.AdsAvailable`(Android만 참)일 때만 보인다. View 참조 `_adItem`(세 번째 Item), `_intro`, 문구 `_introWithAds` / `_introWithoutAds`("클라우드 저장과 고객 문의를 위해 아래 정보를 처리합니다."). `Show(onAccept, onDecline, showAdDisclosure, consentRequired)`.
 
-Note: "동의하지 않아도 오프라인으로 플레이할 수 있습니다. 설정의 계정 탭에서 언제든 바꿀 수 있습니다."
+Note(`_note`)는 `LandLinkerServices.ConsentRequired`(Android만 참)에 따라 바뀐다.
+- 필수(Android): "동의해야 게임을 플레이할 수 있습니다. 계정과 기록은 설정의 계정 탭에서 언제든 삭제할 수 있습니다."
+- 선택(PC): "동의하지 않아도 오프라인으로 플레이할 수 있습니다. 설정의 계정 탭에서 언제든 바꿀 수 있습니다."
+
+Android에서 "동의하지 않음"을 누르면 안내 팝업을 띄운다: "동의가 필요합니다" / "개인정보 처리에 동의하지 않으면 게임을 플레이할 수 없습니다." / [돌아가기] [게임 종료]. 돌아가기는 동의 모달을 다시 연다. 예전에 거부한 기기와 계정을 삭제한 직후에도 동의 모달을 다시 띄운다.
 
 View API: `Show(Action onAccept, Action onDecline, Action onPolicy)`, `Hide()`. 표시 중 뒤 화면 입력 차단.
 
@@ -91,7 +95,7 @@ View API: `Show(Action onAccept, Action onDecline, Action onPolicy)`, `Hide()`. 
 계정 삭제 흐름(기존 GlobalUI 팝업):
 1. "계정 삭제" / "클라우드와 이 기기에 저장된 모든 진행 기록이 삭제됩니다. 삭제한 기록은 복구할 수 없습니다." / [취소] [계속]
 2. "정말 삭제하시겠습니까?" / "이 작업은 되돌릴 수 없습니다." / [취소] [영구 삭제]
-3. 성공: "계정을 삭제했습니다" / "오프라인 상태로 처음부터 시작합니다." / [확인]
+3. 성공: "계정을 삭제했습니다" / "오프라인 상태로 처음부터 시작합니다."(PC) 또는 "모든 기록을 삭제했습니다. 계속 플레이하려면 다시 동의해 주십시오."(Android) / [확인]
    실패: "계정을 삭제하지 못했습니다" / "네트워크 연결을 확인한 뒤 다시 시도해 주십시오." / [확인]
 
 PC(STOVE): 구글 연동은 시스템 브라우저에서 진행된다. 연결 중에는 StatusText "브라우저에서 로그인 중", GoogleButton "취소"(활성, `LandLinkerServices.CancelGoogleSignIn`). 취소·시간 초과는 실패 팝업을 띄우지 않는다.

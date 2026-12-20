@@ -23,6 +23,11 @@ public class UI_PlatformPromptsView : MonoBehaviour
     [SerializeField, TextArea] private string _updateAvailableBody = "최신 버전으로 업데이트할 수 있습니다.";
     [SerializeField, TextArea] private string _update = "업데이트";
     [SerializeField, TextArea] private string _later = "나중에";
+    [SerializeField, TextArea] private string _consentRequiredTitle = "동의가 필요합니다";
+    [SerializeField, TextArea] private string _consentRequiredBody = "개인정보 처리에 동의하지 않으면 게임을 플레이할 수 없습니다.";
+    [SerializeField, TextArea] private string _consentBack = "돌아가기";
+    [SerializeField, TextArea] private string _quitGame = "게임 종료";
+
     private void OnEnable()
     {
         LandLinkerServices.Notice += OnNotice;
@@ -38,7 +43,29 @@ public class UI_PlatformPromptsView : MonoBehaviour
     private void Update()
     {
         if (_consentModal != null && LandLinkerServices.ConsentPromptPending && !_consentModal.IsShown && GlobalUICanvasView.HasInstance && !GlobalUICanvasView.Instance.IsPopupShown() && (GlobalUICanvasView.Instance.SupportModal == null || !GlobalUICanvasView.Instance.SupportModal.IsShown) && !SceneTransitionManager.IsBusy && !BootGate.PromptsBlocked)
-            _consentModal.Show(LandLinkerServices.GrantConsent, LandLinkerServices.DeclineConsent, LandLinkerServices.AdsAvailable);
+            _consentModal.Show(LandLinkerServices.GrantConsent, OnConsentDeclined, LandLinkerServices.AdsAvailable, LandLinkerServices.ConsentRequired);
+    }
+
+    private void OnConsentDeclined()
+    {
+        if (!LandLinkerServices.ConsentRequired)
+        {
+            LandLinkerServices.DeclineConsent();
+            return;
+        }
+
+        // 동의 대기 상태를 풀지 않으므로, 안내 팝업을 닫으면 Update가 동의 창을 다시 연다.
+        var popup = GlobalUICanvasView.Instance.PopupPresenter;
+        popup.ShowPopup(_consentRequiredTitle, _consentRequiredBody, (_consentBack, () => popup.HidePopup()), (_quitGame, QuitGame));
+    }
+
+    private static void QuitGame()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
     }
 
     private void OnNotice(PlatformNotice notice)
