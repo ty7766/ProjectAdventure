@@ -7,7 +7,8 @@ using GoogleMobileAds.Api;
 #endif
 
 /// <summary>
-/// 판 사이 전면 광고. 판이 끝날 때 RBD 공식(InterstitialPolicy)으로 노출 여부를 정하고,
+/// 판 사이 전면 광고. 마지막 광고 이후 n번째 판에 n/everyRuns 확률로 노출을 정하며,
+/// everyRuns판째에는 반드시 노출한다. 광고를 못 띄우면 판 수를 유지해 다음 판에 더 높은 확률로 다시 시도한다.
 /// 플레이어가 결과 화면에서 다음 행동을 고를 때 광고를 보여준 뒤 그 행동을 이어서 실행한다.
 /// 광고 동의(UMP)와 MobileAds 초기화는 SDK(KoryAdMobAds)가 하고, 여기서는 전면 광고만 불러온다.
 /// </summary>
@@ -45,9 +46,12 @@ public static class LlInterstitialAds
     private static float MinRunSeconds => KoryRemoteConfig.Get("ads.interstitial.minRunSeconds", s_config.MinRunSeconds);
     private static int GraceRuns => KoryRemoteConfig.Get("ads.interstitial.graceRuns", s_config.GraceRuns);
 
+    /// <summary>마지막 광고 이후 판 수에 따른 광고 확률을 반환한다.</summary>
+    public static float ShowChance(int runsSinceAd, int everyRuns) => Mathf.Clamp01(runsSinceAd / (float)Math.Max(1, everyRuns));
+
     /// <summary>
-    /// RBD InterstitialPolicy.Roll과 같은 공식: 짧은 판은 세지 않고, 유예 판수가 지난 뒤
-    /// 마지막 광고 이후 everyRuns판째에 광고. 광고를 못 띄우면 다음 판에 다시 시도한다.
+    /// 짧은 판은 세지 않고 유예 판수가 지난 뒤, 마지막 광고 이후 n번째 판에 n/everyRuns 확률로 광고한다.
+    /// everyRuns판째에는 반드시 광고하며, 광고를 못 띄우면 판 수를 유지해 다음 판에 더 높은 확률로 다시 시도한다.
     /// </summary>
     public static void OnRunEnded(int stage, float runSeconds)
     {
@@ -65,7 +69,8 @@ public static class LlInterstitialAds
         int sinceAd = PlayerPrefs.GetInt(RunsSinceAdKey, 0) + 1;
         PlayerPrefs.SetInt(RunsSinceAdKey, sinceAd);
         PlayerPrefs.Save();
-        if (sinceAd >= Math.Max(1, EveryRuns))
+        float chance = ShowChance(sinceAd, EveryRuns);
+        if (chance >= 1f || UnityEngine.Random.value < chance)
         {
             s_pending = true;
             s_pendingStage = stage;
@@ -76,7 +81,7 @@ public static class LlInterstitialAds
     {
         if (!s_pending || s_loader == null || !s_loader.IsReady)
         {
-            // 광고가 준비되지 않았으면 그대로 진행하고, 카운트는 문턱에 남아 다음 판에 다시 시도한다.
+            // 광고가 준비되지 않았으면 그대로 진행하고, 판 수를 유지해 다음 판에 다시 시도한다.
             s_pending = false;
             proceed?.Invoke();
             return;

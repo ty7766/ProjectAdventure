@@ -15,4 +15,4 @@ MonoBehaviour:
   _interstitialUnitId: ca-app-pub-4520592084396814/7203005389
   _everyRuns: 3
   _minRunSeconds: 45
-  _graceRuns: 3
+  _graceRuns: 0
