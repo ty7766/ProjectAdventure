@@ -48,6 +48,7 @@ public class UI_AccountTabView : MonoBehaviour
     [SerializeField, TextArea] private string _deleteConfirmBody = "이 작업은 되돌릴 수 없습니다.";
     [SerializeField, TextArea] private string _deleteDoneTitle = "계정을 삭제했습니다";
     [SerializeField, TextArea] private string _deleteDoneBody = "오프라인 상태로 처음부터 시작합니다.";
+    [SerializeField, TextArea] private string _deleteDoneConsentBody = "모든 기록을 삭제했습니다. 계속 플레이하려면 다시 동의해 주십시오.";
     [SerializeField, TextArea] private string _deleteFailedTitle = "계정을 삭제하지 못했습니다";
     [SerializeField, TextArea] private string _deleteFailedBody = "네트워크 연결을 확인한 뒤 다시 시도해 주십시오.";
     [SerializeField, TextArea] private string _linkFailedTitle = "연동하지 못했습니다";
@@ -127,7 +128,7 @@ public class UI_AccountTabView : MonoBehaviour
 
     public void LinkFailed() => Message(_linkFailedTitle, _linkFailedBody);
 
-    public void DeleteResult(bool ok) => Message(ok ? _deleteDoneTitle : _deleteFailedTitle, ok ? _deleteDoneBody : _deleteFailedBody);
+    public void DeleteResult(bool ok) => Message(ok ? _deleteDoneTitle : _deleteFailedTitle, !ok ? _deleteFailedBody : LandLinkerServices.ConsentRequired ? _deleteDoneConsentBody : _deleteDoneBody);
 
     public void ConfirmDelete(System.Action action)
     {

@@ -41,6 +41,21 @@ public static class LlCloudSave
         GameSaveManager.Saved += OnLocalSaved;
     }
 
+    /// <summary>타이틀 씬이 올라온 뒤 보류된 서버 세이브를 합치고, 로그인 토큰이 있으면 업로드를 시도한다.</summary>
+    public static void SyncPending()
+    {
+        if (!GameSaveManager.HasInstance)
+        {
+            return;
+        }
+
+        ApplyPendingServerSave();
+        if (!string.IsNullOrEmpty(KorySession.Token))
+        {
+            Push();
+        }
+    }
+
     /// <summary>KorySession.AfterLogin: 로그인 직후 서버 진행도를 받아 합치고, 로컬이 앞서 있으면 올린다.</summary>
     public static async Awaitable<KoryAuthOutcome> PullAfterLogin()
     {
