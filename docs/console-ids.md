@@ -32,6 +32,8 @@
 |---|---|---|
 | Android (Play Games 사용자 인증 정보로 연결됨) | LAND LINKER Android (debug) | `796817250748-ugbsr48ui7j03pitm7n3omp4pn5kmm0i.apps.googleusercontent.com` |
 | Android (이전 Play 앱 서명 키) | LAND LINKER Android (Play app signing) | `796817250748-malg7ukdb8p8vc1ne6le2k24fjpcfcgo.apps.googleusercontent.com` |
+| Android (현재 Play 앱 서명 키, 기존 방식) | LAND LINKER Android (Play app signing 2) | `796817250748-28bhuh7…` |
+| Android (현재 Play 앱 서명 키, 양자 내성) | LAND LINKER Android (Play app signing PQC) | `796817250748-vjegke9…` |
 | Android (업로드 키) | LAND LINKER Android (upload key) | `796817250748-nbul…` |
 | 웹 애플리케이션 (서버 인증 코드용) | LAND LINKER Game Server (web) | `796817250748-85krvqf6sbc95itfnrei7nvtdskiq7t6.apps.googleusercontent.com` |
 
@@ -41,8 +43,8 @@
 | 인증서 | SHA-1 | OAuth 등록 |
 |---|---|---|
 | 이전 앱 서명 키 | `F5:BE:D9:A6:FB:BA:B8:4A:09:47:46:B0:3B:E7:EF:08:2D:FB:21:36` | 등록됨 |
-| 현재 키(기존 방식) | `D9:60:91:69:3B:54:77:65:8F:92:4E:C8:A7:91:84:CB:5E:6D:83:40` | **미등록** |
-| 현재 키(양자 내성, Android 17 기기에서 확인) | `69:83:58:59:AA:4C:17:E0:1E:03:D0:7F:F9:71:09:96:7D:3F:13:7B` | **미등록** |
+| 현재 키(기존 방식) | `D9:60:91:69:3B:54:77:65:8F:92:4E:C8:A7:91:84:CB:5E:6D:83:40` | 등록됨 (2026-12-25) |
+| 현재 키(양자 내성, Android 17 기기에서 확인) | `69:83:58:59:AA:4C:17:E0:1E:03:D0:7F:F9:71:09:96:7D:3F:13:7B` | 등록됨 (2026-12-25) |
 
 - 웹 클라이언트 JSON(client_secret 포함): `C:\Users\Art\Downloads\client_secret_landlinker_web.json` (저장소 밖, 서버 `Games:ll:Google:OAuthClientJson`에 사용. 커밋 금지.) Chrome이 `7ca80335-cbc9-46f1-98c6-b7c7cb0a25b4.tmp`로 남긴 동일 내용 복사본이 같은 폴더에 있으니 확인 후 삭제할 것.
 
@@ -54,7 +56,7 @@
 - 개발 중에는 Google 테스트 광고 단위 ID를 쓸 것.
 
 ## 남은 일 / 주의
-1. **현재 Play 앱 서명 키의 SHA-1 두 개(위 표의 미등록 항목)를 등록**: Cloud 콘솔에서 Android 클라이언트를 하나씩 만들고, Play Games > 설정 > 사용자 인증 정보에 연결한 뒤 게시한다. 앱 서명 키를 다시 교체하면 같은 작업을 반복한다.
+1. Play 앱 서명 키 SHA-1: 위 표의 세 개 모두 Cloud 클라이언트 생성, Play Games 사용자 인증 정보 연결·게시 완료(2026-12-25). **앱 서명 키를 다시 교체하면 새 인증서마다 같은 작업을 반복한다.** 사용자 인증 정보 이름은 플레이어에게 보이므로 스토어 앱 이름(`LAND LINKER`)과 같게 둔다.
 2. 게임 서버(웹) 사용자 인증 정보: 연결·게시 완료.
 3. Play Games 속성: 게시 완료.
 4. AdMob 앱을 Play 스토어 앱과 연결해야 광고 게재 한도가 해제됨(앱 게시 후).
